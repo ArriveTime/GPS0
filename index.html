@@ -1,0 +1,3293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081526">
+
+<title>GPS0.com | Free GPS Tools, Location Sharing & Navigation</title>
+
+<meta name="description" content="GPS0.com is your free worldwide GPS toolkit. Find your location, share your coordinates, meet friends, find your parked car, calculate distances and discover nearby services. No registration required.">
+
+<meta name="keywords" content="free GPS, GPS0, GPS location, share my location, where am I, find my car, GPS coordinates, live GPS, location sharing, arrival time, distance calculator, GPS tracker">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="GPS0.com">
+
+<link rel="canonical" href="https://gps0.com/">
+
+<meta property="og:title" content="GPS0.com — The World's Free GPS Toolkit">
+<meta property="og:description" content="Find. Share. Connect. Zero Fees. Zero Downloads. Zero Registration.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gps0.com/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23081526'/%3E%3Cpath d='M50 12C20 12 18 44 50 85C82 44 80 12 50 12Z' fill='%2334e3a0'/%3E%3Ccircle cx='50' cy='36' r='12' fill='%23081526'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GPS0.com",
+  "url": "https://gps0.com/",
+  "description": "Free worldwide GPS and location-sharing toolkit.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any compatible web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+
+:root {
+  --background: #081526;
+  --panel: #102238;
+  --panel-light: #162d45;
+  --green: #34e3a0;
+  --blue: #5cbcff;
+  --white: #ffffff;
+  --muted: #b6c8da;
+  --border: #29435c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  background: rgba(8,21,38,.97);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  max-width: 1250px;
+  margin: auto;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: white;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.logo small {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.live-bar {
+  background: #0d2033;
+  text-align: center;
+  padding: 9px 15px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 10px var(--green);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 65px 20px 55px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #16465b 0%, transparent 55%),
+    linear-gradient(135deg, #071321, #102b42, #081526);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(92,188,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92,188,255,.045) 1px, transparent 1px);
+  background-size: 35px 35px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.radar {
+  width: 145px;
+  height: 145px;
+  margin: 0 auto 15px;
+  border: 1px solid rgba(52,227,160,.4);
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: rgba(52,227,160,.04);
+}
+
+.radar::before,
+.radar::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(52,227,160,.35);
+  border-radius: 50%;
+}
+
+.radar::before {
+  inset: 15px;
+}
+
+.radar::after {
+  inset: 32px;
+}
+
+.radar svg {
+  width: 55px;
+  height: 75px;
+  z-index: 2;
+  filter: drop-shadow(0 0 15px rgba(52,227,160,.5));
+}
+
+.hero h1 {
+  font-size: clamp(60px, 12vw, 112px);
+  letter-spacing: -6px;
+  line-height: 1;
+  margin: 0 0 18px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero h1 small {
+  font-size: .42em;
+  letter-spacing: -1px;
+}
+
+.hero h2 {
+  font-size: clamp(24px, 5vw, 40px);
+  margin: 10px 0;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 12px auto;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.promise {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 25px 0;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: #071526;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+  min-height: 48px;
+  text-align: center;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #7bf6c5;
+  border-color: #7bf6c5;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.btn.secondary:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.hero .btn {
+  font-size: 18px;
+  padding: 16px 27px;
+  margin: 5px;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(25px, 5vw, 34px);
+  margin: 35px 0 5px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 auto 25px;
+  max-width: 760px;
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.partner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  padding: 24px;
+  border: 1px solid #315777;
+  background: linear-gradient(135deg, #112c46, #163e54);
+}
+
+.partner:nth-child(2) {
+  background: linear-gradient(135deg, #123c37, #102a38);
+  border-color: #286452;
+}
+
+.partner-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.partner h3 {
+  font-size: clamp(25px, 5vw, 36px);
+  margin: 5px 0;
+}
+
+.partner h3 span {
+  color: var(--green);
+}
+
+.partner p {
+  color: var(--muted);
+  margin: 5px 0 15px;
+}
+
+.partner a {
+  display: inline-block;
+  font-weight: bold;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.tool {
+  background: var(--panel);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px 15px;
+  text-align: center;
+  transition: .2s;
+  min-height: 180px;
+}
+
+.tool:hover {
+  background: var(--panel-light);
+  border-color: var(--green);
+  transform: translateY(-3px);
+}
+
+.tool-icon {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.tool strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.tool small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px;
+  margin: 20px 0;
+}
+
+.panel h2,
+.panel h3 {
+  margin-top: 0;
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+#workspace {
+  scroll-margin-top: 110px;
+}
+
+#map {
+  height: 440px;
+  width: 100%;
+  background: #172b3d;
+  border-radius: 12px;
+  z-index: 1;
+}
+
+.map-caption {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.status {
+  background: #0a1b2c;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  padding: 13px 16px;
+  border-radius: 8px;
+  color: var(--muted);
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.status.error {
+  border-left-color: #ff8080;
+  color: #ffd2d2;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.metric {
+  background: #0b1b2d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.metric label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.metric strong {
+  display: block;
+  color: var(--green);
+  font-size: clamp(17px, 3vw, 25px);
+  margin-top: 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.field label {
+  display: block;
+  color: var(--muted);
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #081526;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.result {
+  background: #0b1b2d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.result strong {
+  color: var(--green);
+}
+
+.large-result {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nearby-grid button {
+  background: #0b1b2d;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+  padding: 15px 8px;
+  min-height: 65px;
+}
+
+.nearby-grid button:hover {
+  border-color: var(--green);
+}
+
+.compass {
+  width: 230px;
+  height: 230px;
+  position: relative;
+  margin: 25px auto;
+  border: 3px solid var(--border);
+  border-radius: 50%;
+  background: radial-gradient(#19354c, #081526);
+}
+
+.compass span {
+  position: absolute;
+  font-weight: bold;
+  color: var(--muted);
+}
+
+.compass .north {
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--green);
+}
+
+.compass .south {
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.compass .east {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.compass .west {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#needle {
+  position: absolute;
+  width: 24px;
+  height: 150px;
+  left: calc(50% - 12px);
+  top: calc(50% - 75px);
+  transition: transform .25s;
+}
+
+#needle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 75px solid var(--green);
+}
+
+#needle::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 75px solid #6a8197;
+}
+
+.compass-center {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  top: calc(50% - 9px);
+  left: calc(50% - 9px);
+}
+
+#qrCode {
+  display: flex;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+#qrCode img,
+#qrCode canvas {
+  max-width: 100%;
+  border: 12px solid white;
+  border-radius: 8px;
+}
+
+.privacy-strip {
+  text-align: center;
+  padding: 25px;
+  background: #0b2330;
+  border: 1px solid #285344;
+  border-radius: 15px;
+  margin: 30px 0;
+}
+
+.privacy-strip h2 {
+  color: var(--green);
+  margin-top: 0;
+}
+
+.privacy-strip p {
+  color: var(--muted);
+  max-width: 850px;
+  margin: auto;
+}
+
+.faq details {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  padding: 15px 18px;
+}
+
+.faq summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.faq p {
+  color: var(--muted);
+}
+
+footer {
+  background: #050f1c;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  padding: 35px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer-brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+}
+
+footer details {
+  border-top: 1px solid var(--border);
+  padding: 15px 0;
+}
+
+footer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 20px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .hero {
+    padding: 35px 15px;
+  }
+
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .tool {
+    min-height: 165px;
+    padding: 18px 10px;
+  }
+
+  .tool strong {
+    font-size: 16px;
+  }
+
+  .partner-grid,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .nearby-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    padding: 15px 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  #map {
+    height: 340px;
+  }
+
+  .actions .btn {
+    flex: 1 1 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+
+    <a class="logo" href="https://gps0.com/" aria-label="GPS Zero home">
+      GPS<span>0</span><small>.com</small>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#tools">GPS Tools</a>
+      <a href="#partners">Travel Tools</a>
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+
+  </div>
+</header>
+
+<div class="live-bar">
+  <span class="live-dot"></span>
+  GPS0 Online
+  &nbsp; | &nbsp;
+  <span id="localClock">Loading local time...</span>
+  &nbsp; | &nbsp;
+  <span id="connectionStatus">Online</span>
+</div>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 60 80">
+        <path d="M30 2C0 2 -3 36 30 78C63 36 60 2 30 2Z"
+              fill="#34e3a0"/>
+        <circle cx="30" cy="26" r="12" fill="#081526"/>
+      </svg>
+    </div>
+
+    <h1>GPS<span>0</span><small>.com</small></h1>
+
+    <h2>Find. Share. Connect.</h2>
+
+    <p>
+      The World's Free GPS Toolkit.
+      Discover where you are, share your location,
+      find your car and connect with people anywhere in the world.
+    </p>
+
+    <div class="promise">
+      <span>✓ Zero Fees</span>
+      <span>✓ Zero Downloads</span>
+      <span>✓ Zero Registration</span>
+    </div>
+
+    <button class="btn" onclick="openTool('location')">
+      📍 Find My Location
+    </button>
+
+    <button class="btn secondary" onclick="openTool('share')">
+      🔗 Share My Location
+    </button>
+
+  </div>
+
+</section>
+
+<main class="container">
+
+  <section id="partners" aria-label="Featured travel websites">
+
+    <div class="partner-grid">
+
+      <article class="partner">
+
+        <div class="partner-label">
+          FEATURED TRAVEL WEBSITE
+        </div>
+
+        <h3>Arrive<span>Time</span>.com</h3>
+
+        <p>
+          Wherever you're going, make arrival time part of your journey.
+        </p>
+
+        <a href="https://arrivetime.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Visit ArriveTime.com ↗
+        </a>
+
+      </article>
+
+      <article class="partner">
+
+        <div class="partner-label">
+          FEATURED TRAVEL WEBSITE
+        </div>
+
+        <h3><span>4ETA</span>.com</h3>
+
+        <p>
+          Your destination for estimated arrival and travel-time tools.
+        </p>
+
+        <a href="https://4eta.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Visit 4ETA.com ↗
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <section id="tools">
+
+    <h2 class="section-title">Your Free GPS Toolkit</h2>
+
+    <p class="section-subtitle">
+      Choose a tool below. Works on compatible smartphones,
+      tablets and computers around the world.
+    </p>
+
+    <div class="tools-grid">
+
+      <button class="tool" onclick="openTool('location')">
+        <span class="tool-icon">📍</span>
+        <strong>Where Am I?</strong>
+        <small>Find your current GPS coordinates and map location.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('share')">
+        <span class="tool-icon">🔗</span>
+        <strong>Share My Location</strong>
+        <small>Send your current location with one simple link.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('meet')">
+        <span class="tool-icon">🤝</span>
+        <strong>Meet Me</strong>
+        <small>Create a meeting point for friends, family or clients.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('car')">
+        <span class="tool-icon">🚗</span>
+        <strong>Find My Car</strong>
+        <small>Save your parking spot and find your way back.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('live')">
+        <span class="tool-icon">🛰️</span>
+        <strong>Live GPS</strong>
+        <small>View your changing location, speed and elevation.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('eta')">
+        <span class="tool-icon">⏱️</span>
+        <strong>Arrival Time</strong>
+        <small>Estimate arrival times and open route directions.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('nearby')">
+        <span class="tool-icon">🌎</span>
+        <strong>Find Nearby</strong>
+        <small>Discover nearby fuel, food, parking and services.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('compass')">
+        <span class="tool-icon">🧭</span>
+        <strong>GPS Compass</strong>
+        <small>See your direction of travel on compatible devices.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('distance')">
+        <span class="tool-icon">📏</span>
+        <strong>Distance Calculator</strong>
+        <small>Calculate straight-line distance between two locations.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('qr')">
+        <span class="tool-icon">▦</span>
+        <strong>Location QR Code</strong>
+        <small>Create a scannable QR code for your location.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('coordinates')">
+        <span class="tool-icon">🗺️</span>
+        <strong>GPS Coordinates</strong>
+        <small>Enter latitude and longitude to find any location.</small>
+      </button>
+
+      <button class="tool" onclick="openTool('group')">
+        <span class="tool-icon">👥</span>
+        <strong>Group Meetup</strong>
+        <small>Share one meeting point with your entire group.</small>
+      </button>
+
+    </div>
+
+  </section>
+
+  <section id="workspace" aria-label="GPS tool workspace" hidden>
+
+    <div class="panel">
+
+      <div id="toolContent"></div>
+
+      <div id="status"
+           class="status"
+           role="status"
+           aria-live="polite">
+        Ready.
+      </div>
+
+      <div id="metrics" class="metrics" hidden>
+
+        <div class="metric">
+          <label>Latitude</label>
+          <strong id="latitude">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Longitude</label>
+          <strong id="longitude">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Accuracy</label>
+          <strong id="accuracy">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Speed</label>
+          <strong id="speed">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Elevation</label>
+          <strong id="altitude">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Heading</label>
+          <strong id="heading">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Speed KM/H</label>
+          <strong id="speedKmh">—</strong>
+        </div>
+
+        <div class="metric">
+          <label>Last Updated</label>
+          <strong id="lastUpdate">—</strong>
+        </div>
+
+      </div>
+
+      <div id="mapSection">
+
+        <div id="map" aria-label="Interactive location map"></div>
+
+        <p class="map-caption">
+          Map data © OpenStreetMap contributors.
+          GPS accuracy depends on your device and surroundings.
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <button class="btn secondary" onclick="closeTool()">
+          Close Tool
+        </button>
+
+        <button class="btn secondary" onclick="shareWebsite()">
+          Share GPS0.com
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="about">
+
+    <div class="privacy-strip">
+
+      <h2>🌎 One Website. Worldwide Possibilities.</h2>
+
+      <p>
+        Whether you're meeting a friend, visiting a new city,
+        attending a festival, exploring outdoors or simply trying
+        to remember where you parked, GPS0.com puts useful
+        location tools at your fingertips.
+      </p>
+
+    </div>
+
+    <h2 class="section-title">Built for Everyday Life</h2>
+
+    <div class="tools-grid">
+
+      <article class="tool">
+        <span class="tool-icon">✈️</span>
+        <strong>Travelers</strong>
+        <small>Find your location and share meeting points anywhere.</small>
+      </article>
+
+      <article class="tool">
+        <span class="tool-icon">🏠</span>
+        <strong>Real Estate</strong>
+        <small>Share property locations with clients and visitors.</small>
+      </article>
+
+      <article class="tool">
+        <span class="tool-icon">🎡</span>
+        <strong>Events & Festivals</strong>
+        <small>Choose a meeting point for friends and family.</small>
+      </article>
+
+      <article class="tool">
+        <span class="tool-icon">🏕️</span>
+        <strong>Outdoor Adventures</strong>
+        <small>Check coordinates and save useful locations.</small>
+      </article>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="privacy-strip">
+
+      <h2>🔒 Your Location. Your Choice.</h2>
+
+      <p>
+        GPS0.com requests your location only when you activate
+        a location-based tool. You decide whether to share it.
+        We do not require an account or maintain a server-side
+        database of your GPS history.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="faq">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Is GPS0.com really free?</summary>
+      <p>
+        Yes. The tools provided directly by GPS0.com are free.
+        No subscription, account or payment is required.
+        External websites may have their own terms and charges.
+      </p>
+    </details>
+
+    <details>
+      <summary>Does GPS0.com work worldwide?</summary>
+      <p>
+        GPS coordinates can be obtained worldwide on compatible
+        devices with location permissions enabled. Internet access
+        and mapping service availability may vary by location.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do I need to download an application?</summary>
+      <p>
+        No. GPS0.com runs directly in your web browser.
+        You can also bookmark it or add it to your phone's home
+        screen using your browser's menu.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can someone track me without permission?</summary>
+      <p>
+        GPS0.com does not provide remote tracking of another person.
+        Location access requires browser permission. Shared links
+        contain a specific location snapshot, not a continuous
+        stream of your movements.
+      </p>
+    </details>
+
+    <details>
+      <summary>Is Live GPS the same as live location sharing?</summary>
+      <p>
+        No. Live GPS displays your changing location on your own
+        device while the tool is active. Shared links show a fixed
+        location. Continuous sharing between separate devices
+        is not currently supported.
+      </p>
+    </details>
+
+    <details>
+      <summary>How accurate is my GPS location?</summary>
+      <p>
+        Accuracy depends on your device, satellite reception,
+        browser, Wi-Fi, cellular signals and surrounding buildings.
+        The accuracy value is an estimate supplied by your device.
+      </p>
+    </details>
+
+    <details>
+      <summary>Where is my parked car location saved?</summary>
+      <p>
+        Your parking location is stored locally in your browser.
+        Return using the same browser and device. Clearing browser
+        data or using private browsing may remove your saved location.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I use GPS0.com in an emergency?</summary>
+      <p>
+        GPS0.com is not an emergency response service.
+        Contact the appropriate local emergency services directly.
+        Do not rely exclusively on this website for personal safety.
+      </p>
+    </details>
+
+  </section>
+
+  <section>
+
+    <h2 class="section-title">More Websites to Explore</h2>
+
+    <div class="partner-grid">
+
+      <article class="partner">
+        <h3>Arrive<span>Time</span>.com</h3>
+        <p>Explore arrival and journey planning.</p>
+        <a href="https://arrivetime.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore ArriveTime.com ↗
+        </a>
+      </article>
+
+      <article class="partner">
+        <h3><span>4ETA</span>.com</h3>
+        <p>Explore estimated arrival and travel-time resources.</p>
+        <a href="https://4eta.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore 4ETA.com ↗
+        </a>
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer id="privacy">
+
+  <div class="footer-content">
+
+    <div class="footer-brand">
+
+      <a class="logo" href="https://gps0.com/">
+        GPS<span>0</span><small>.com</small>
+      </a>
+
+      <p>Find. Share. Connect.</p>
+
+      <p>Zero Fees. Zero Downloads. Zero Registration.</p>
+
+      <button class="btn secondary" onclick="shareWebsite()">
+        Share GPS0.com
+      </button>
+
+    </div>
+
+    <div class="footer-links">
+      <a href="#tools">GPS Tools</a>
+      <a href="#about">About Us</a>
+      <a href="https://arrivetime.com/"
+         target="_blank"
+         rel="noopener noreferrer">ArriveTime.com</a>
+      <a href="https://4eta.com/"
+         target="_blank"
+         rel="noopener noreferrer">4ETA.com</a>
+    </div>
+
+    <details>
+      <summary>Privacy Policy</summary>
+
+      <p>
+        GPS0.com uses your browser's geolocation functionality
+        when you voluntarily activate a location-based feature.
+        Your browser controls permission to access your location.
+        You may revoke permission through your browser or device
+        settings at any time.
+      </p>
+
+      <p>
+        GPS0.com processes location coordinates within your browser
+        and does not operate a server-side location history database.
+        Parking locations are saved using local browser storage
+        until deleted or cleared.
+      </p>
+
+      <p>
+        Shared location links contain latitude and longitude in
+        the URL fragment. Anyone possessing a shared link may
+        view that location and forward the link to others.
+        Shared location links do not automatically expire.
+        Share sensitive locations only with trusted recipients.
+      </p>
+
+      <p>
+        This website uses third-party mapping and software services,
+        including OpenStreetMap, Leaflet, unpkg and jsDelivr.
+        These providers may receive IP addresses, browser information
+        and map tile requests that indicate the geographic area
+        being viewed. External map and direction links may transmit
+        coordinates or search information to the selected provider.
+      </p>
+
+      <p>
+        GPS0.com does not currently include advertising trackers
+        or a website analytics script. Hosting providers may
+        maintain ordinary technical access logs under their own
+        privacy policies.
+      </p>
+
+      <p>
+        <a href="https://osmfoundation.org/wiki/Privacy_Policy"
+           target="_blank"
+           rel="noopener noreferrer">
+          OpenStreetMap Privacy Policy
+        </a>
+      </p>
+
+    </details>
+
+    <details>
+      <summary>Terms of Use & Legal Disclaimer</summary>
+
+      <p>
+        GPS0.com provides general-purpose location, mapping,
+        distance and travel information for convenience only.
+        Services are provided on an "as is" and "as available" basis.
+      </p>
+
+      <p>
+        GPS coordinates, estimated distances, speeds, elevations,
+        headings and arrival times may be inaccurate, delayed,
+        incomplete or unavailable. No guarantee of accuracy,
+        availability, suitability or uninterrupted operation is made.
+      </p>
+
+      <p>
+        GPS0.com is not an emergency response service, professional
+        navigation system, surveying service or personal safety
+        monitoring service. Users are responsible for independently
+        verifying information before relying on it.
+      </p>
+
+      <p>
+        Do not operate this website while driving or engaging in
+        activities requiring your full attention. Always comply
+        with applicable traffic laws, property restrictions and
+        safety requirements.
+      </p>
+
+      <p>
+        Do not use GPS0.com to stalk, harass, monitor or disclose
+        another person's private location without lawful authorization
+        and appropriate consent.
+      </p>
+
+      <p>
+        To the extent permitted by applicable law, GPS0.com and
+        its operators disclaim liability for losses, damages,
+        injuries or expenses arising from use of this website.
+        Nothing in these terms excludes rights or liabilities
+        that cannot lawfully be excluded.
+      </p>
+
+    </details>
+
+    <details>
+      <summary>Third-Party Services & Trademarks</summary>
+
+      <p>
+        Maps are provided using OpenStreetMap data and Leaflet
+        mapping software. External navigation and nearby-service
+        searches may open Google Maps or other external websites.
+      </p>
+
+      <p>
+        GPS0.com is an independent website and is not affiliated
+        with or endorsed by Google, Apple, OpenStreetMap or
+        any government GPS authority.
+      </p>
+
+      <p>
+        Third-party names and trademarks belong to their
+        respective owners. External links are provided for
+        convenience and are subject to their own terms,
+        privacy policies and service availability.
+      </p>
+
+      <p>
+        Map data:
+        <a href="https://www.openstreetmap.org/copyright"
+           target="_blank"
+           rel="noopener noreferrer">
+          © OpenStreetMap contributors
+        </a>.
+      </p>
+
+    </details>
+
+    <div class="copyright">
+      © <span id="year"></span> GPS0.com. All rights reserved.
+      <br>
+      Independent worldwide GPS and location toolkit.
+    </div>
+
+  </div>
+
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<script>
+
+"use strict";
+
+/*
+  GPS0.COM — SINGLE FILE GITHUB PAGES EDITION
+
+  Deployment:
+  Save this entire file as index.html.
+
+  Geolocation requires HTTPS and user permission.
+
+  This version supports fixed location sharing and local
+  live GPS readings. Continuous phone-to-phone live sharing
+  requires an additional backend and is not implemented.
+
+  Arrival calculations are estimates, not live traffic ETAs.
+
+  OpenStreetMap public tile servers have usage restrictions.
+  A high-traffic deployment should use a suitable map provider.
+
+  No analytics account or measurement ID was supplied,
+  so no analytics tracking script has been installed.
+
+  Browser and device testing is recommended before launch.
+*/
+
+let map = null;
+let currentMarker = null;
+let targetMarker = null;
+let accuracyCircle = null;
+let routeLine = null;
+let currentPosition = null;
+let selectedPoint = null;
+let watchId = null;
+let activeTool = "";
+let requestVersion = 0;
+let pendingMapPoint = null;
+
+const $ = id => document.getElementById(id);
+
+function updateClock() {
+
+  const now = new Date();
+
+  $("localClock").textContent =
+    now.toLocaleDateString(undefined, {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    }) +
+    " • " +
+    now.toLocaleTimeString();
+
+  $("year").textContent = now.getFullYear();
+
+  $("connectionStatus").textContent =
+    navigator.onLine ? "Online" : "Offline";
+
+}
+
+updateClock();
+
+setInterval(updateClock, 1000);
+
+window.addEventListener("online", updateClock);
+window.addEventListener("offline", updateClock);
+
+function setStatus(message, error = false) {
+
+  $("status").textContent = message;
+
+  $("status").className =
+    error ? "status error" : "status";
+
+}
+
+function validCoordinates(lat, lng) {
+
+  return Number.isFinite(lat) &&
+         Number.isFinite(lng) &&
+         lat >= -90 &&
+         lat <= 90 &&
+         lng >= -180 &&
+         lng <= 180;
+
+}
+
+function readNumber(id) {
+
+  const value = $(id).value.trim();
+
+  return value === "" ? NaN : Number(value);
+
+}
+
+function initializeMap() {
+
+  if (map) {
+    setTimeout(() => map.invalidateSize(), 100);
+    return true;
+  }
+
+  if (typeof L === "undefined") {
+
+    setStatus(
+      "The map service could not load. GPS coordinates and sharing tools may still work.",
+      true
+    );
+
+    return false;
+
+  }
+
+  map = L.map("map", {
+    scrollWheelZoom: false
+  }).setView([20, 0], 2);
+
+  L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+  ).addTo(map);
+
+  map.on("click", function(event) {
+
+    if (!["meet", "group", "coordinates", "eta", "qr"].includes(activeTool)) {
+      return;
+    }
+
+    selectPoint(event.latlng.lat, event.latlng.lng);
+
+  });
+
+  setTimeout(() => map.invalidateSize(), 150);
+
+  return true;
+
+}
+
+function clearMapLayers() {
+
+  if (!map) return;
+
+  [currentMarker, targetMarker, accuracyCircle, routeLine]
+    .forEach(layer => {
+      if (layer) map.removeLayer(layer);
+    });
+
+  currentMarker = null;
+  targetMarker = null;
+  accuracyCircle = null;
+  routeLine = null;
+
+}
+
+function stopLiveGPS(silent = false) {
+
+  if (watchId !== null && navigator.geolocation) {
+
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+
+  }
+
+  if (!silent && !$("workspace").hidden) {
+
+    setStatus("Live GPS stopped. Your location is no longer being continuously requested.");
+
+  }
+
+}
+
+function closeTool() {
+
+  requestVersion++;
+
+  stopLiveGPS(true);
+
+  $("workspace").hidden = true;
+
+  activeTool = "";
+
+  $("tools").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+function showPosition(position, centerMap = true) {
+
+  currentPosition = position;
+
+  const c = position.coords;
+
+  $("metrics").hidden = false;
+
+  $("latitude").textContent = c.latitude.toFixed(6);
+  $("longitude").textContent = c.longitude.toFixed(6);
+
+  $("accuracy").textContent =
+    Number.isFinite(c.accuracy)
+      ? Math.round(c.accuracy) + " m"
+      : "Unavailable";
+
+  $("speed").textContent =
+    Number.isFinite(c.speed)
+      ? (c.speed * 2.236936).toFixed(1) + " mph"
+      : "Unavailable";
+
+  $("speedKmh").textContent =
+    Number.isFinite(c.speed)
+      ? (c.speed * 3.6).toFixed(1)
+      : "Unavailable";
+
+  $("altitude").textContent =
+    Number.isFinite(c.altitude)
+      ? Math.round(c.altitude * 3.28084) + " ft"
+      : "Unavailable";
+
+  $("heading").textContent =
+    Number.isFinite(c.heading)
+      ? Math.round(c.heading) + "°"
+      : "Unavailable";
+
+  $("lastUpdate").textContent =
+    new Date(position.timestamp).toLocaleTimeString();
+
+  if (map) {
+
+    if (!currentMarker) {
+
+      currentMarker = L.marker([
+        c.latitude,
+        c.longitude
+      ]).addTo(map);
+
+      currentMarker.bindPopup("Your reported location");
+
+    } else {
+
+      currentMarker.setLatLng([
+        c.latitude,
+        c.longitude
+      ]);
+
+    }
+
+    if (accuracyCircle) {
+      map.removeLayer(accuracyCircle);
+    }
+
+    if (Number.isFinite(c.accuracy)) {
+
+      accuracyCircle = L.circle(
+        [c.latitude, c.longitude],
+        {
+          radius: c.accuracy,
+          color: "#34b98a",
+          fillColor: "#34e3a0",
+          fillOpacity: .12,
+          weight: 2
+        }
+      ).addTo(map);
+
+    }
+
+    if (centerMap) {
+
+      map.setView(
+        [c.latitude, c.longitude],
+        16
+      );
+
+    }
+
+  }
+
+  if ($("needle") && Number.isFinite(c.heading)) {
+
+    $("needle").style.transform =
+      "rotate(" + c.heading + "deg)";
+
+    $("compassReading").textContent =
+      Math.round(c.heading) + "° " +
+      compassDirection(c.heading);
+
+  }
+
+}
+
+function locationError(error) {
+
+  const messages = {
+    1: "Location permission was denied. Enable location access in your browser settings and try again.",
+    2: "Your device could not determine its location. Try moving outdoors or enabling location services.",
+    3: "The location request timed out. Please try again."
+  };
+
+  setStatus(
+    messages[error.code] ||
+    "Location is currently unavailable.",
+    true
+  );
+
+}
+
+function getLocation(callback, centerMap = true) {
+
+  if (!navigator.geolocation) {
+
+    setStatus(
+      "This browser does not support geolocation.",
+      true
+    );
+
+    return;
+
+  }
+
+  if (!window.isSecureContext) {
+
+    setStatus(
+      "GPS location access requires a secure HTTPS connection.",
+      true
+    );
+
+    return;
+
+  }
+
+  const version = ++requestVersion;
+
+  setStatus("Requesting your location. Please allow access if prompted.");
+
+  navigator.geolocation.getCurrentPosition(
+
+    position => {
+
+      if (version !== requestVersion) return;
+
+      showPosition(position, centerMap);
+
+      setStatus(
+        "Location found. Reported accuracy: " +
+        Math.round(position.coords.accuracy) +
+        " meters."
+      );
+
+      if (callback) callback(position);
+
+    },
+
+    error => {
+
+      if (version === requestVersion) {
+        locationError(error);
+      }
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 20000,
+      maximumAge: 0
+    }
+
+  );
+
+}
+
+function startLiveGPS() {
+
+  stopLiveGPS(true);
+
+  requestVersion++;
+
+  if (!navigator.geolocation || !window.isSecureContext) {
+
+    setStatus(
+      "Live GPS requires a compatible browser and HTTPS.",
+      true
+    );
+
+    return;
+
+  }
+
+  setStatus("Starting live GPS. Please allow location access.");
+
+  watchId = navigator.geolocation.watchPosition(
+
+    position => {
+
+      showPosition(position, true);
+
+      setStatus(
+        "Live GPS is active on this device. Updates may pause when the browser is in the background."
+      );
+
+    },
+
+    locationError,
+
+    {
+      enableHighAccuracy: true,
+      maximumAge: 1000,
+      timeout: 20000
+    }
+
+  );
+
+}
+
+function compassDirection(degrees) {
+
+  const directions = [
+    "N", "NE", "E", "SE",
+    "S", "SW", "W", "NW"
+  ];
+
+  return directions[
+    Math.round(degrees / 45) % 8
+  ];
+
+}
+
+function makeLocationLink(lat, lng, label = "Location") {
+
+  const url = new URL(
+    window.location.origin + window.location.pathname
+  );
+
+  const params = new URLSearchParams({
+    lat: lat.toFixed(6),
+    lng: lng.toFixed(6),
+    name: label.slice(0, 100)
+  });
+
+  url.hash = params.toString();
+
+  return url.toString();
+
+}
+
+async function copyText(text) {
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+      await navigator.clipboard.writeText(text);
+
+    } else {
+
+      const area = document.createElement("textarea");
+
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+
+      document.body.appendChild(area);
+
+      area.select();
+
+      const copied = document.execCommand("copy");
+
+      area.remove();
+
+      if (!copied) {
+        throw new Error("Copy unavailable");
+      }
+
+    }
+
+    return true;
+
+  } catch (error) {
+
+    window.prompt("Copy this link or text:", text);
+
+    return false;
+
+  }
+
+}
+
+async function shareLink(url, title, text) {
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+        title: title,
+        text: text,
+        url: url
+      });
+
+      return;
+
+    } catch (error) {
+
+      if (error.name === "AbortError") return;
+
+    }
+
+  }
+
+  const copied = await copyText(url);
+
+  if (copied) {
+
+    if (!$("workspace").hidden) {
+
+      setStatus("Link copied. Paste it into a message, email or social media post.");
+
+    } else {
+
+      alert("Link copied. You can now share it.");
+
+    }
+
+  }
+
+}
+
+function shareWebsite() {
+
+  shareLink(
+    "https://gps0.com/",
+    "GPS0.com — Free GPS Toolkit",
+    "Free GPS tools. Zero fees, zero downloads and zero registration."
+  );
+
+}
+
+function openExternal(url) {
+
+  window.open(
+    url,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+}
+
+function directionsTo(lat, lng, walking = false) {
+
+  if (!validCoordinates(lat, lng)) {
+
+    setStatus("A valid destination is required.", true);
+
+    return;
+
+  }
+
+  const params = new URLSearchParams({
+    api: "1",
+    destination: lat + "," + lng,
+    travelmode: walking ? "walking" : "driving"
+  });
+
+  openExternal(
+    "https://www.google.com/maps/dir/?" +
+    params.toString()
+  );
+
+}
+
+function openCurrentMap() {
+
+  if (!currentPosition) {
+
+    setStatus("Find your current location first.", true);
+
+    return;
+
+  }
+
+  const c = currentPosition.coords;
+
+  openExternal(
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(c.latitude + "," + c.longitude)
+  );
+
+}
+
+function copyCoordinates() {
+
+  if (!currentPosition) {
+
+    setStatus("Find your current location first.", true);
+
+    return;
+
+  }
+
+  const c = currentPosition.coords;
+
+  copyText(
+    c.latitude.toFixed(6) + ", " +
+    c.longitude.toFixed(6)
+  ).then(copied => {
+
+    if (copied) {
+      setStatus("GPS coordinates copied.");
+    }
+
+  });
+
+}
+
+function showShareResult(lat, lng, label) {
+
+  const url = makeLocationLink(lat, lng, label);
+
+  const output = $("shareResult");
+
+  if (!output) return;
+
+  output.hidden = false;
+
+  output.innerHTML = `
+    <strong>Your location link is ready.</strong>
+    <p>This link shows a fixed location, not live tracking.</p>
+    <label for="shareURL">Shareable link</label>
+    <input id="shareURL" type="text" readonly>
+    <div class="actions">
+      <button class="btn" id="sendLink">Share Link</button>
+      <button class="btn secondary" id="copyLink">Copy Link</button>
+      <a class="btn secondary" id="smsLink">Text Link</a>
+      <a class="btn secondary" id="emailLink">Email Link</a>
+    </div>
+    <small>
+      Anyone with this link can view the shared location.
+      Only share with people you trust.
+    </small>
+  `;
+
+  $("shareURL").value = url;
+
+  $("sendLink").onclick = () => shareLink(
+    url,
+    label + " — GPS0.com",
+    "Here is the location."
+  );
+
+  $("copyLink").onclick = async () => {
+
+    if (await copyText(url)) {
+      setStatus("Location link copied.");
+    }
+
+  };
+
+  $("smsLink").href =
+    "sms:?body=" + encodeURIComponent(url);
+
+  $("emailLink").href =
+    "mailto:?subject=" +
+    encodeURIComponent(label + " — GPS0.com") +
+    "&body=" + encodeURIComponent(url);
+
+}
+
+function createCurrentShare() {
+
+  getLocation(position => {
+
+    showShareResult(
+      position.coords.latitude,
+      position.coords.longitude,
+      "My Location"
+    );
+
+  });
+
+}
+
+function selectPoint(lat, lng, label = "Selected location") {
+
+  if (!validCoordinates(lat, lng)) return;
+
+  selectedPoint = {
+    lat: lat,
+    lng: lng,
+    label: label
+  };
+
+  if (map) {
+
+    if (targetMarker) {
+
+      targetMarker.setLatLng([lat, lng]);
+
+    } else {
+
+      targetMarker = L.marker([lat, lng]).addTo(map);
+
+    }
+
+    const popup = document.createElement("span");
+
+    popup.textContent = label;
+
+    targetMarker.bindPopup(popup);
+
+    map.setView([lat, lng], 16);
+
+  }
+
+  if ($("pointLat")) {
+    $("pointLat").value = lat.toFixed(6);
+  }
+
+  if ($("pointLng")) {
+    $("pointLng").value = lng.toFixed(6);
+  }
+
+  setStatus(
+    "Selected location: " +
+    lat.toFixed(6) + ", " +
+    lng.toFixed(6)
+  );
+
+}
+
+function useCurrentPoint() {
+
+  getLocation(position => {
+
+    selectPoint(
+      position.coords.latitude,
+      position.coords.longitude
+    );
+
+  });
+
+}
+
+function enterPoint() {
+
+  const lat = readNumber("pointLat");
+  const lng = readNumber("pointLng");
+
+  if (!validCoordinates(lat, lng)) {
+
+    setStatus(
+      "Enter a valid latitude between -90 and 90 and longitude between -180 and 180.",
+      true
+    );
+
+    return false;
+
+  }
+
+  selectPoint(lat, lng);
+
+  return true;
+
+}
+
+function createMeetingLink() {
+
+  if (!enterPoint()) return;
+
+  const label = $("meetingName").value.trim() ||
+    "Meet Me";
+
+  showShareResult(
+    selectedPoint.lat,
+    selectedPoint.lng,
+    label
+  );
+
+}
+
+function saveParking() {
+
+  getLocation(position => {
+
+    const data = {
+      lat: position.coords.latitude,
+      lng: position.coords.longitude,
+      accuracy: position.coords.accuracy,
+      saved: Date.now()
+    };
+
+    try {
+
+      localStorage.setItem(
+        "gps0Parking",
+        JSON.stringify(data)
+      );
+
+      displayParking();
+
+      setStatus("Your parking location has been saved on this device.");
+
+    } catch (error) {
+
+      setStatus(
+        "Your browser did not allow local storage. Your parking location could not be saved.",
+        true
+      );
+
+    }
+
+  });
+
+}
+
+function getParking() {
+
+  try {
+
+    const data = JSON.parse(
+      localStorage.getItem("gps0Parking")
+    );
+
+    if (data && validCoordinates(data.lat, data.lng)) {
+      return data;
+    }
+
+  } catch (error) {}
+
+  return null;
+
+}
+
+function displayParking() {
+
+  const saved = getParking();
+
+  if (!saved) {
+
+    $("parkingResult").textContent =
+      "No parking location is currently saved.";
+
+    return;
+
+  }
+
+  selectPoint(
+    saved.lat,
+    saved.lng,
+    "Saved parking location"
+  );
+
+  $("parkingResult").innerHTML = `
+    <strong>🚗 Parking Location Saved</strong>
+    <p id="parkingDate"></p>
+    <p id="parkingCoords"></p>
+    <div class="actions">
+      <button class="btn" onclick="navigateToCar()">
+        Walk Back to My Car
+      </button>
+      <button class="btn secondary" onclick="distanceToCar()">
+        Distance to My Car
+      </button>
+    </div>
+    <div id="carDistance"></div>
+  `;
+
+  $("parkingDate").textContent =
+    "Saved: " + new Date(saved.saved).toLocaleString();
+
+  $("parkingCoords").textContent =
+    saved.lat.toFixed(6) + ", " +
+    saved.lng.toFixed(6);
+
+}
+
+function navigateToCar() {
+
+  const saved = getParking();
+
+  if (saved) {
+    directionsTo(saved.lat, saved.lng, true);
+  }
+
+}
+
+function deleteParking() {
+
+  try {
+
+    localStorage.removeItem("gps0Parking");
+
+    if (targetMarker && map) {
+
+      map.removeLayer(targetMarker);
+      targetMarker = null;
+
+    }
+
+    selectedPoint = null;
+
+    displayParking();
+
+    setStatus("Saved parking location deleted.");
+
+  } catch (error) {
+
+    setStatus("Unable to access browser storage.", true);
+
+  }
+
+}
+
+function haversine(lat1, lng1, lat2, lng2) {
+
+  const rad = degrees => degrees * Math.PI / 180;
+
+  const dLat = rad(lat2 - lat1);
+  const dLng = rad(lng2 - lng1);
+
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(lat1)) *
+    Math.cos(rad(lat2)) *
+    Math.sin(dLng / 2) ** 2;
+
+  const safeA = Math.min(1, Math.max(0, a));
+
+  return 6371 * 2 *
+    Math.atan2(
+      Math.sqrt(safeA),
+      Math.sqrt(1 - safeA)
+    );
+
+}
+
+function distanceToCar() {
+
+  const saved = getParking();
+
+  if (!saved) return;
+
+  getLocation(position => {
+
+    const km = haversine(
+      position.coords.latitude,
+      position.coords.longitude,
+      saved.lat,
+      saved.lng
+    );
+
+    $("carDistance").textContent =
+      "Straight-line distance: " +
+      (km * 0.621371).toFixed(2) +
+      " miles (" +
+      Math.round(km * 1000) +
+      " meters).";
+
+    if (map) {
+
+      map.fitBounds([
+        [position.coords.latitude, position.coords.longitude],
+        [saved.lat, saved.lng]
+      ], {
+        padding: [35, 35],
+        maxZoom: 18
+      });
+
+    }
+
+  }, false);
+
+}
+
+function nearbySearch(category) {
+
+  if (!currentPosition) {
+
+    getLocation(() => {
+
+      setStatus(
+        "Location found. Select the nearby service again to open the map search."
+      );
+
+    });
+
+    return;
+
+  }
+
+  const c = currentPosition.coords;
+
+  const query = category +
+    " near " +
+    c.latitude.toFixed(6) +
+    "," +
+    c.longitude.toFixed(6);
+
+  openExternal(
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(query)
+  );
+
+}
+
+function useDistanceStart() {
+
+  getLocation(position => {
+
+    $("lat1").value =
+      position.coords.latitude.toFixed(6);
+
+    $("lng1").value =
+      position.coords.longitude.toFixed(6);
+
+  });
+
+}
+
+function calculateDistance() {
+
+  const lat1 = readNumber("lat1");
+  const lng1 = readNumber("lng1");
+  const lat2 = readNumber("lat2");
+  const lng2 = readNumber("lng2");
+
+  if (!validCoordinates(lat1, lng1) ||
+      !validCoordinates(lat2, lng2)) {
+
+    setStatus(
+      "Please enter valid coordinates for both locations.",
+      true
+    );
+
+    return;
+
+  }
+
+  const km = haversine(lat1, lng1, lat2, lng2);
+
+  $("distanceResult").innerHTML = `
+    <div class="large-result">
+      ${(km * 0.621371).toFixed(2)} miles
+    </div>
+    <p>${km.toFixed(2)} kilometers</p>
+    <small>
+      Straight-line geographic distance.
+      Actual travel distance may be longer.
+    </small>
+  `;
+
+  clearMapLayers();
+
+  if (map) {
+
+    currentMarker = L.marker([lat1, lng1])
+      .addTo(map)
+      .bindPopup("Starting location");
+
+    targetMarker = L.marker([lat2, lng2])
+      .addTo(map)
+      .bindPopup("Destination");
+
+    routeLine = L.polyline(
+      [[lat1, lng1], [lat2, lng2]],
+      {
+        color: "#168a65",
+        weight: 4,
+        dashArray: "8,8"
+      }
+    ).addTo(map);
+
+    map.fitBounds(routeLine.getBounds(), {
+      padding: [30, 30],
+      maxZoom: 17
+    });
+
+  }
+
+  setStatus("Distance calculated successfully.");
+
+}
+
+function calculateETA() {
+
+  const miles = readNumber("tripMiles");
+  const speed = readNumber("tripSpeed");
+
+  if (!Number.isFinite(miles) ||
+      !Number.isFinite(speed) ||
+      miles < 0 ||
+      speed <= 0) {
+
+    setStatus(
+      "Enter a valid travel distance and average speed greater than zero.",
+      true
+    );
+
+    return;
+
+  }
+
+  const minutes = Math.round(
+    miles / speed * 60
+  );
+
+  const arrival = new Date(
+    Date.now() + minutes * 60000
+  );
+
+  if (!Number.isFinite(arrival.getTime())) {
+
+    setStatus("The entered values are too large.", true);
+
+    return;
+
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+
+  $("etaResult").innerHTML = `
+    <div class="large-result">
+      ${hours}h ${remaining}m
+    </div>
+    <p>Estimated arrival:</p>
+    <strong>${arrival.toLocaleString()}</strong>
+    <p>
+      Based on your entered distance and average speed.
+      Does not include live traffic, stops or delays.
+    </p>
+  `;
+
+  setStatus("Estimated arrival time calculated.");
+
+}
+
+function createQR() {
+
+  if (!enterPoint()) return;
+
+  if (typeof QRCode === "undefined") {
+
+    setStatus(
+      "The QR code software could not load. Please check your internet connection.",
+      true
+    );
+
+    return;
+
+  }
+
+  const url = makeLocationLink(
+    selectedPoint.lat,
+    selectedPoint.lng,
+    "Shared GPS Location"
+  );
+
+  $("qrCode").innerHTML = "";
+
+  new QRCode($("qrCode"), {
+    text: url,
+    width: 220,
+    height: 220,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  $("qrActions").hidden = false;
+
+  $("shareQRLink").onclick = () => shareLink(
+    url,
+    "GPS0.com Location",
+    "Here is the location."
+  );
+
+  setStatus("Location QR code created. Anyone scanning it can view this location.");
+
+}
+
+function downloadQR() {
+
+  const canvas = $("qrCode").querySelector("canvas");
+  const image = $("qrCode").querySelector("img");
+
+  let dataURL = "";
+
+  if (canvas) {
+
+    dataURL = canvas.toDataURL("image/png");
+
+  } else if (image) {
+
+    dataURL = image.src;
+
+  }
+
+  if (!dataURL) {
+
+    setStatus("Create a QR code first.", true);
+
+    return;
+
+  }
+
+  const link = document.createElement("a");
+
+  link.href = dataURL;
+  link.download = "GPS0-location.png";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+}
+
+function pointFields() {
+
+  return `
+    <div class="fields">
+      <div class="field">
+        <label for="pointLat">Latitude</label>
+        <input id="pointLat"
+               type="number"
+               step="any"
+               min="-90"
+               max="90"
+               placeholder="37.270700">
+      </div>
+      <div class="field">
+        <label for="pointLng">Longitude</label>
+        <input id="pointLng"
+               type="number"
+               step="any"
+               min="-180"
+               max="180"
+               placeholder="-76.707500">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary"
+              onclick="useCurrentPoint()">
+        Use My Location
+      </button>
+      <button class="btn secondary"
+              onclick="enterPoint()">
+        Show on Map
+      </button>
+    </div>
+  `;
+
+}
+
+function openTool(tool) {
+
+  requestVersion++;
+
+  stopLiveGPS(true);
+
+  activeTool = tool;
+  selectedPoint = null;
+
+  $("workspace").hidden = false;
+  $("metrics").hidden = true;
+  $("mapSection").hidden = false;
+
+  clearMapLayers();
+
+  const content = $("toolContent");
+
+  switch (tool) {
+
+    case "location":
+
+      content.innerHTML = `
+        <h2>📍 Where Am I?</h2>
+        <p>
+          Discover your current latitude, longitude and
+          reported GPS accuracy.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="getLocation()">
+            Refresh My Location
+          </button>
+          <button class="btn secondary" onclick="copyCoordinates()">
+            Copy Coordinates
+          </button>
+          <button class="btn secondary" onclick="openCurrentMap()">
+            View in Google Maps
+          </button>
+        </div>
+      `;
+
+      break;
+
+    case "share":
+
+      content.innerHTML = `
+        <h2>🔗 Share My Location</h2>
+        <p>
+          Create a shareable snapshot of your current location.
+          No account required.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="createCurrentShare()">
+            Create My Location Link
+          </button>
+        </div>
+        <div id="shareResult" class="result" hidden></div>
+      `;
+
+      break;
+
+    case "meet":
+    case "group":
+
+      content.innerHTML = `
+        <h2>
+          ${tool === "group" ? "👥 Group Meetup" : "🤝 Meet Me"}
+        </h2>
+        <p>
+          Choose your current location, enter coordinates,
+          or tap a location on the map below.
+          Share the same meeting point with everyone.
+        </p>
+        <div class="field">
+          <label for="meetingName">Meeting point name</label>
+          <input id="meetingName"
+                 maxlength="100"
+                 placeholder="Meet us at the main entrance">
+        </div>
+        ${pointFields()}
+        <button class="btn" onclick="createMeetingLink()">
+          Create Meeting Link
+        </button>
+        <div id="shareResult" class="result" hidden></div>
+      `;
+
+      break;
+
+    case "car":
+
+      content.innerHTML = `
+        <h2>🚗 Find My Car</h2>
+        <p>
+          Save your parking location before walking away.
+          Return using this same browser and device.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="saveParking()">
+            Save My Parking Location
+          </button>
+          <button class="btn secondary" onclick="displayParking()">
+            Find Saved Parking
+          </button>
+          <button class="btn secondary" onclick="deleteParking()">
+            Delete Saved Location
+          </button>
+        </div>
+        <div id="parkingResult" class="result"></div>
+      `;
+
+      break;
+
+    case "live":
+
+      content.innerHTML = `
+        <h2>🛰️ Live GPS</h2>
+        <p>
+          View changing GPS readings on your own device.
+          Speed, heading and elevation depend on device support.
+          This does not broadcast your location to other people.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="startLiveGPS()">
+            Start Live GPS
+          </button>
+          <button class="btn secondary" onclick="stopLiveGPS()">
+            Stop Live GPS
+          </button>
+        </div>
+      `;
+
+      break;
+
+    case "eta":
+
+      content.innerHTML = `
+        <h2>⏱️ Arrival Time Calculator</h2>
+        <p>
+          Enter your expected travel distance and average speed
+          to calculate an estimated arrival time.
+        </p>
+        <div class="fields">
+          <div class="field">
+            <label for="tripMiles">Travel distance in miles</label>
+            <input id="tripMiles"
+                   type="number"
+                   min="0"
+                   step="any"
+                   placeholder="100">
+          </div>
+          <div class="field">
+            <label for="tripSpeed">Average speed in MPH</label>
+            <input id="tripSpeed"
+                   type="number"
+                   min="1"
+                   step="any"
+                   value="55">
+          </div>
+        </div>
+        <button class="btn" onclick="calculateETA()">
+          Calculate Arrival Time
+        </button>
+        <div id="etaResult" class="result">
+          Your estimated arrival time will appear here.
+        </div>
+        <h3>Find Route Directions</h3>
+        <p>
+          Select a destination on the map or enter its coordinates.
+          Open an external navigation service for route-based estimates.
+        </p>
+        ${pointFields()}
+        <div class="actions">
+          <button class="btn secondary"
+                  onclick="if(enterPoint()) directionsTo(selectedPoint.lat, selectedPoint.lng)">
+            Open Route Directions
+          </button>
+        </div>
+        <div class="actions">
+          <a class="btn secondary"
+             href="https://arrivetime.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            ArriveTime.com ↗
+          </a>
+          <a class="btn secondary"
+             href="https://4eta.com/"
+             target="_blank"
+             rel="noopener noreferrer">
+            4ETA.com ↗
+          </a>
+        </div>
+      `;
+
+      break;
+
+    case "nearby":
+
+      content.innerHTML = `
+        <h2>🌎 Find Nearby Services</h2>
+        <p>
+          Find your location, then select a category to search
+          nearby businesses using Google Maps.
+        </p>
+        <div class="actions">
+          <button class="btn" onclick="getLocation()">
+            Update My Location
+          </button>
+        </div>
+        <div class="nearby-grid">
+          <button onclick="nearbySearch('gas stations')">
+            ⛽ Gas Stations
+          </button>
+          <button onclick="nearbySearch('EV charging stations')">
+            🔋 EV Charging
+          </button>
+          <button onclick="nearbySearch('restaurants')">
+            🍴 Restaurants
+          </button>
+          <button onclick="nearbySearch('coffee shops')">
+            ☕ Coffee
+          </button>
+          <button onclick="nearbySearch('public restrooms')">
+            🚻 Restrooms
+          </button>
+          <button onclick="nearbySearch('parking')">
+            🅿️ Parking
+          </button>
+          <button onclick="nearbySearch('hospitals')">
+            🏥 Hospitals
+          </button>
+          <button onclick="nearbySearch('pharmacies')">
+            💊 Pharmacies
+          </button>
+          <button onclick="nearbySearch('hotels')">
+            🏨 Hotels
+          </button>
+          <button onclick="nearbySearch('grocery stores')">
+            🛒 Groceries
+          </button>
+          <button onclick="nearbySearch('ATMs')">
+            💵 ATMs
+          </button>
+          <button onclick="nearbySearch('auto repair')">
+            🔧 Auto Repair
+          </button>
+          <button onclick="nearbySearch('airports')">
+            ✈️ Airports
+          </button>
+          <button onclick="nearbySearch('public parks')">
+            🌳 Parks
+          </button>
+          <button onclick="nearbySearch('tourist attractions')">
+            📸 Attractions
+          </button>
+          <button onclick="nearbySearch('visitor centers')">
+            ℹ️ Visitor Centers
+          </button>
+        </div>
+      `;
+
+      break;
+
+    case "compass":
+
+      content.innerHTML = `
+        <h2>🧭 GPS Direction of Travel</h2>
+        <p>
+          This compass uses GPS heading rather than a magnetic
+          compass sensor. You may need to be moving for your
+          device to report a direction.
+        </p>
+        <div class="compass" aria-hidden="true">
+          <span class="north">N</span>
+          <span class="south">S</span>
+          <span class="east">E</span>
+          <span class="west">W</span>
+          <div id="needle"></div>
+          <div class="compass-center"></div>
+        </div>
+        <div id="compassReading"
+             class="large-result"
+             style="text-align:center">
+          Waiting for heading
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="startLiveGPS()">
+            Start GPS Compass
+          </button>
+          <button class="btn secondary" onclick="stopLiveGPS()">
+            Stop Compass
+          </button>
+        </div>
+      `;
+
+      break;
+
+    case "distance":
+
+      content.innerHTML = `
+        <h2>📏 Distance Calculator</h2>
+        <p>
+          Calculate straight-line distance between any
+          two geographic coordinates.
+        </p>
+        <h3>Starting Location</h3>
+        <div class="fields">
+          <div class="field">
+            <label for="lat1">Starting latitude</label>
+            <input id="lat1" type="number" step="any">
+          </div>
+          <div class="field">
+            <label for="lng1">Starting longitude</label>
+            <input id="lng1" type="number" step="any">
+          </div>
+        </div>
+        <button class="btn secondary"
+                onclick="useDistanceStart()">
+          Use My Current Location
+        </button>
+        <h3>Destination</h3>
+        <div class="fields">
+          <div class="field">
+            <label for="lat2">Destination latitude</label>
+            <input id="lat2" type="number" step="any">
+          </div>
+          <div class="field">
+            <label for="lng2">Destination longitude</label>
+            <input id="lng2" type="number" step="any">
+          </div>
+        </div>
+        <button class="btn" onclick="calculateDistance()">
+          Calculate Distance
+        </button>
+        <div id="distanceResult" class="result">
+          Your distance will appear here.
+        </div>
+      `;
+
+      break;
+
+    case "qr":
+
+      content.innerHTML = `
+        <h2>▦ Location QR Code</h2>
+        <p>
+          Create a QR code for your current location,
+          a business, a property or a meeting point.
+        </p>
+        ${pointFields()}
+        <button class="btn" onclick="createQR()">
+          Generate QR Code
+        </button>
+        <div id="qrCode"></div>
+        <div id="qrActions" class="actions" hidden>
+          <button class="btn" onclick="downloadQR()">
+            Save QR Code
+          </button>
+          <button class="btn secondary" id="shareQRLink">
+            Share Location Link
+          </button>
+        </div>
+      `;
+
+      break;
+
+    case "coordinates":
+
+      content.innerHTML = `
+        <h2>🗺️ GPS Coordinate Finder</h2>
+        <p>
+          Enter decimal latitude and longitude to display
+          a location anywhere in the world.
+        </p>
+        ${pointFields()}
+        <div class="actions">
+          <button class="btn"
+                  onclick="if(enterPoint()) directionsTo(selectedPoint.lat, selectedPoint.lng)">
+            Get Directions
+          </button>
+          <button class="btn secondary"
+                  onclick="if(enterPoint()) showShareResult(selectedPoint.lat, selectedPoint.lng, 'GPS Location')">
+            Share This Location
+          </button>
+        </div>
+        <div id="shareResult" class="result" hidden></div>
+      `;
+
+      break;
+
+    case "received":
+
+      content.innerHTML = `
+        <h2>📍 Someone Shared a Location With You</h2>
+        <div class="result">
+          <strong id="receivedName"></strong>
+          <p id="receivedCoords"></p>
+        </div>
+        <p>
+          This is a fixed location shared through GPS0.com.
+          It does not indicate the sender's current movements.
+        </p>
+        <div class="actions">
+          <button class="btn"
+                  onclick="if(selectedPoint) directionsTo(selectedPoint.lat, selectedPoint.lng)">
+            Driving Directions
+          </button>
+          <button class="btn secondary"
+                  onclick="if(selectedPoint) directionsTo(selectedPoint.lat, selectedPoint.lng, true)">
+            Walking Directions
+          </button>
+          <button class="btn secondary"
+                  onclick="getLocation(() => showReceivedDistance(), false)">
+            How Far Away Am I?
+          </button>
+          <button class="btn secondary"
+                  onclick="openTool('share')">
+            Share My Own Location
+          </button>
+        </div>
+        <div id="receivedDistance"></div>
+      `;
+
+      break;
+
+    default:
+
+      content.innerHTML = "<h2>GPS0.com</h2>";
+
+  }
+
+  setStatus("Ready. Choose an action above.");
+
+  initializeMap();
+
+  $("workspace").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  if (tool === "location") {
+
+    getLocation();
+
+  }
+
+  if (tool === "car") {
+
+    displayParking();
+
+  }
+
+  if (tool === "received" && pendingMapPoint) {
+
+    selectPoint(
+      pendingMapPoint.lat,
+      pendingMapPoint.lng,
+      pendingMapPoint.label
+    );
+
+    $("receivedName").textContent =
+      pendingMapPoint.label;
+
+    $("receivedCoords").textContent =
+      pendingMapPoint.lat.toFixed(6) +
+      ", " +
+      pendingMapPoint.lng.toFixed(6);
+
+  }
+
+}
+
+function showReceivedDistance() {
+
+  if (!currentPosition || !selectedPoint) return;
+
+  const km = haversine(
+    currentPosition.coords.latitude,
+    currentPosition.coords.longitude,
+    selectedPoint.lat,
+    selectedPoint.lng
+  );
+
+  $("receivedDistance").textContent =
+    "You are approximately " +
+    (km * 0.621371).toFixed(2) +
+    " miles (" +
+    km.toFixed(2) +
+    " km) away in a straight line.";
+
+  if (map) {
+
+    map.fitBounds([
+      [
+        currentPosition.coords.latitude,
+        currentPosition.coords.longitude
+      ],
+      [
+        selectedPoint.lat,
+        selectedPoint.lng
+      ]
+    ], {
+      padding: [35, 35],
+      maxZoom: 17
+    });
+
+  }
+
+}
+
+function checkSharedLocation() {
+
+  const hash = window.location.hash.slice(1);
+
+  const params = new URLSearchParams(hash);
+
+  if (!params.has("lat") || !params.has("lng")) {
+    return;
+  }
+
+  const latValue = params.get("lat");
+  const lngValue = params.get("lng");
+
+  if (!latValue.trim() || !lngValue.trim()) {
+    return;
+  }
+
+  const lat = Number(latValue);
+  const lng = Number(lngValue);
+
+  if (!validCoordinates(lat, lng)) return;
+
+  pendingMapPoint = {
+    lat: lat,
+    lng: lng,
+    label: (params.get("name") || "Shared Location").slice(0, 100)
+  };
+
+  openTool("received");
+
+}
+
+window.addEventListener("hashchange", checkSharedLocation);
+
+window.addEventListener("pagehide", () => {
+
+  requestVersion++;
+
+  stopLiveGPS(true);
+
+});
+
+document.addEventListener("visibilitychange", () => {
+
+  if (document.hidden && watchId !== null) {
+
+    stopLiveGPS(true);
+
+    setStatus(
+      "Live GPS was stopped when you left this page. Press Start Live GPS to resume."
+    );
+
+  }
+
+});
+
+checkSharedLocation();
+
+</script>
+
+</body>
+</html>
